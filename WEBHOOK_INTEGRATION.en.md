@@ -179,6 +179,23 @@ server can reach:
 with **HTTP 400** — they used to silently return an unrelated image instead. `GET /v1/models`
 reports `supports_reference` and `max_reference_images` per model.
 
+Example — combine two images into one (`muse-image`, up to 6):
+
+```json
+POST /v1/images/generations
+{
+  "model": "muse-image",
+  "prompt": "the woman from the first reference image, standing in the room from the second image, no text",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+    "data:image/png;base64,...IMAGE_1_the_person...",
+    "data:image/png;base64,...IMAGE_2_the_scene..."
+  ]
+}
+```
+
+For a single image, send `"reference_image": "data:image/png;base64,..."` instead of the list.
+
 ### Avoiding content refusals (image & video only)
 
 When **generating images or videos**, the models **refuse real, named or identifiable people**
