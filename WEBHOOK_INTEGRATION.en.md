@@ -179,6 +179,9 @@ server can reach:
 with **HTTP 400** — they used to silently return an unrelated image instead. `GET /v1/models`
 reports `supports_reference` and `max_reference_images` per model.
 
+`reference_image` accepts **one value or a list** (same as `reference_images`). A **mistyped**
+reference field (e.g. `input_references`) is **rejected with HTTP 400**, not silently dropped.
+
 Example — combine two images into one (`muse-image`, up to 6):
 
 ```json
