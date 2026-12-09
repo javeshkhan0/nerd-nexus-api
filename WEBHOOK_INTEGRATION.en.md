@@ -169,11 +169,15 @@ Set `aspect_ratio` (or `size`) on any image/video request — **default `16:9`**
 
 Add `"reference_image"` to a request — a `data:image/...;base64,…` URI, or an image URL the
 server can reach:
-- On **`muse-video`** it animates that image as the first frame (image-to-video).
-- On **`/v1/images/generations`** (Muse / Gemini / ChatGPT / Grok) it is used as a style / edit
-  reference. (`/v1/images/edits` also accepts a multipart `image` file.)
+- On **`muse-image`** it is used as an edit / style reference. Send **`reference_images: [ ... ]`**
+  (up to 6) to combine several, e.g. a person from one photo into a scene from another.
+  `/v1/images/edits` also accepts reference files — repeat the multipart `image` part for several.
+- On **`muse-video`** the first image animates as the first frame (image-to-video).
 
-Flow does not use a reference image.
+**Reference images work ONLY on `muse-image` / `muse-video`.** Other providers
+(Flow, Gemini, ChatGPT, Grok) **reject** a request carrying `reference_image`/`reference_images`
+with **HTTP 400** — they used to silently return an unrelated image instead. `GET /v1/models`
+reports `supports_reference` and `max_reference_images` per model.
 
 ### Avoiding content refusals (image & video only)
 
