@@ -179,7 +179,9 @@ server can reach:
 **Reference images work ONLY on `muse-image` / `muse-video`.** Other providers
 (Flow, Gemini, ChatGPT, Grok) **reject** a request carrying `reference_image`/`reference_images`
 with **HTTP 400** — they used to silently return an unrelated image instead. `GET /v1/models`
-reports `supports_reference` and `max_reference_images` per model.
+reports `supports_reference` and `max_reference_images` per model. **Only models whose provider
+has a signed-in account are listed** — the count reflects what can actually serve right now, so
+add accounts to see more.
 
 `reference_image` accepts **one value or a list** (same as `reference_images`). A **mistyped**
 reference field (e.g. `input_references`) is **rejected with HTTP 400**, not silently dropped.
