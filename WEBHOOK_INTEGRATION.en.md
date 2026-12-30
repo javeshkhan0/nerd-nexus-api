@@ -242,7 +242,8 @@ The model's own message is in the `error` field.
 ## 6. Concurrency & limits
 
 **None of these are hard caps — they are operator settings you can raise, and any request over
-the current limit *queues* (it is never rejected while workers exist).** The gateway runs
+the current limit *queues* (it is not rejected just for being over the limit; the exceptions
+are listed at the end of this section).** The gateway runs
 browser **workers** shared across the web providers (Muse, Flow, Gemini, ChatGPT, Claude, Grok).
 
 Three settings (dashboard → **Settings**) decide how much runs at once:
@@ -264,6 +265,10 @@ Three settings (dashboard → **Settings**) decide how much runs at once:
 - Over the active limit, requests **queue** (task status `queued` — not an error) until a worker
   frees, up to the queue timeout (default 1 hour); only then a `503`. So an agent can safely fire
   many requests — they drain in batches, nothing is lost.
+- Exceptions: `POST /v1/images/tasks` answers `429` when `max(4, 2 × Concurrent workers)` image tasks
+  (16 with the default 8 workers) are already queued or running; chat requests stop waiting after the
+  chat timeout (default 300 s, `MUSEROUTER_CHAT_TIMEOUT`) and return an error; a failed synchronous
+  image request returns `502`.
 
 **To get more throughput** (all in dashboard → Settings, mostly live/no restart):
 1. **Raise Concurrent workers** (up to 32) → more jobs in parallel. Each worker ≈ one Chrome
