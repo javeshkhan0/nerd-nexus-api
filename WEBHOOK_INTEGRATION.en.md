@@ -173,9 +173,11 @@ server can reach:
   (up to 6) to combine several, e.g. a person from one photo into a scene from another.
   `/v1/images/edits` also accepts reference files — repeat the multipart `image` part for several.
 - On **`muse-video`** the first image animates as the first frame (image-to-video).
+- On **`grok-image`** the image(s) are attached to the Grok chat and edited / combined the same
+  way (`reference_images`, up to 6).
 
-**Reference images work ONLY on `muse-image` / `muse-video`.** Other providers
-(Flow, Gemini, ChatGPT, Grok) **reject** a request carrying `reference_image`/`reference_images`
+**Reference images work on `muse-image` / `muse-video` / `grok-image`.** Other providers
+(Flow, Gemini, ChatGPT) **reject** a request carrying `reference_image`/`reference_images`
 with **HTTP 400** — they used to silently return an unrelated image instead. `GET /v1/models`
 reports `supports_reference` and `max_reference_images` per model. **Only models whose provider
 has a signed-in account are listed** — the count reflects what can actually serve right now, so
